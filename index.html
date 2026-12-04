@@ -104,7 +104,7 @@ img{max-width:100%;display:block}
       <div class="pc">
         <div class="top"><b><span class="badge">1</span>โอมาโมริ (ถุงนำโชค) 3 ลาย</b></div>
         <div class="thumbs">
-          <a class="th" href="#omamori" data-pick="wish"><img src="somwang.webp" alt="ลายสมหวัง"><p>สมหวัง</p><span>Make a Wish</span></a>
+          <a class="th" href="#omamori" data-pick="wish"><img src="somwang.webp" alt="ลายสมหวัง"><p>สมหวัง</p><span>Make a Wish Come True</span></a>
           <a class="th" href="#omamori" data-pick="brave"><img src="klahan.webp" alt="ลายกล้าหาญ"><p>กล้าหาญ</p><span>Courage</span></a>
           <a class="th" href="#omamori" data-pick="safe"><img src="khumkhrong.webp" alt="ลายคุ้มครอง"><p>คุ้มครอง</p><span>Protection</span></a>
         </div>
@@ -257,7 +257,7 @@ img{max-width:100%;display:block}
     <p class="sh">ทำ / ไม่ทำ</p>
     <div class="group tipc">
       <div class="cell"><span class="ic" style="background:var(--tint)">✓</span><div class="tx">ยิ้ม สบตา ถือของให้เห็นลายชัด</div></div>
-      <div class="cell"><span class="ic" style="background:var(--tint)">✓</span><div class="tx">พูดชื่อลายภาษาไทยก่อน แล้วบอกความหมาย เช่น “Som Wang, means Make a Wish”</div></div>
+      <div class="cell"><span class="ic" style="background:var(--tint)">✓</span><div class="tx">พูดชื่อลายภาษาไทยก่อน แล้วบอกความหมาย เช่น “Som Wang, means Make a Wish Come True”</div></div>
       <div class="cell"><span class="ic" style="background:var(--brave)">✕</span><div class="tx">ยืนเล่นมือถือ เดินตามลูกค้า หรือพูดยาวเกินไป</div></div>
       <div class="cell"><span class="ic" style="background:var(--brave)">✕</span><div class="tx">สัญญาว่าจะโชคดีแน่นอน หรือพูดเกินจริง</div></div>
     </div>
@@ -307,20 +307,20 @@ const btn=(l,a)=>`<button class="say" data-l="${l}" aria-label="${a}"></button>`
 const h3=(i,t)=>`<h3 class="h3">${svg(i)}${esc(t)}</h3>`;
 
 const D={
-wish:{c:'var(--wish)',img:'somwang.webp',name:'สมหวัง · Make a Wish',zh:'心想事成',one:'ขอให้สมหวังในสิ่งที่ตั้งใจ',keys:['Wish','Lanterns','Dreams come true','天灯 · 许愿'],
+wish:{c:'var(--wish)',img:'somwang.webp',name:'สมหวัง · Make a Wish Come True',zh:'心想事成',one:'ขอให้สมหวังในสิ่งที่ตั้งใจ',keys:['Wish','Lanterns','Dreams come true','天灯 · 许愿'],
  price:[['1 ชิ้น','180 บาท',''],['โปร 3 ชิ้น','500 บาท','ประหยัด 40']],
  detail:[['ประเภท','ถุงผ้าปักลาย (โอมาโมริ) มีเชือกผูกปม'],['สีผ้า','กรมท่า เหมือนท้องฟ้ายามค่ำคืน'],['สีเชือก','สีทอง'],['บรรจุภัณฑ์','การ์ดภาพโคมยี่เป็ง ใส่ซองใส'],['วิธีใช้','แขวนกระเป๋า พวงกุญแจ หรือพกในกระเป๋าสตางค์']],
  story:[['แรงบันดาลใจ','ทุกปีช่วงเทศกาลยี่เป็ง ซึ่งมักตรงกับเดือนพฤศจิกายน ท้องฟ้าเชียงใหม่จะเต็มไปด้วยโคมลอยนับพันดวง คนเชียงใหม่เชื่อว่าการปล่อยโคม คือการปล่อยเรื่องไม่ดีออกไป และส่งคำอธิษฐานขึ้นไปบนฟ้า'],['ทีมเราออกแบบอย่างไร','เราอยากให้ลูกค้าพกช่วงเวลาพิเศษนั้นติดตัวไปได้ทุกวัน จึงปักภาพโคมลอยเหนือพระธาตุสีทอง บนผ้าสีกรมท่าเหมือนท้องฟ้าคืนยี่เป็ง มีกระทงดอกบัวลอยอยู่บนน้ำที่สะท้อนแสงทอง'],['เล่าให้ลูกค้าฟังสั้น ๆ','“ใบนี้คือคืนยี่เป็งของเชียงใหม่ ทุกครั้งที่หยิบขึ้นมา ให้นึกถึงคำอธิษฐานของเรา”']],
  mean:[['โคมลอย 3 ดวง','คำอธิษฐานที่ลอยขึ้นไปบนฟ้า'],['ดาวสีทอง','ความหวัง และแสงนำทาง'],['เจดีย์สีทอง','สิ่งศักดิ์สิทธิ์ที่คอยอวยพร'],['กระทงดอกบัวบนน้ำ','การเริ่มต้นใหม่ที่บริสุทธิ์'],['ภูเขาและต้นไม้','เมืองเชียงใหม่ที่ล้อมด้วยดอย'],['ผ้ากรมท่า เชือกทอง','ท้องฟ้ายามค่ำ และโชคดีที่ส่องประกาย']],
  who:['ตั้งเป้าหมายปีใหม่','สอบ / เรียนต่อ','สัมภาษณ์งาน','ขอพรเรื่องความรัก','คนที่มาเที่ยวยี่เป็ง'],
- lines:[['EN','en','This is “Som Wang”, Make a Wish. The Yi Peng lanterns carry your wish for work, study or love.',''],['中文','zh','这款叫“心想事成”，图案是清迈天灯，帮您实现愿望。','Zhè kuǎn jiào “xīn xiǎng shì chéng”, tú’àn shì Qīngmài tiāndēng, bāng nín shíxiàn yuànwàng.'],['ไทย','th','ลายนี้ชื่อ “สมหวัง” ค่ะ เป็นโคมยี่เป็งลอยเหนือพระธาตุ ขอให้สมหวังทุกเรื่องที่ตั้งใจนะคะ',''],['เล่า','en','We designed this ourselves, from the Yi Peng lantern night in Chiang Mai.','']]},
+ lines:[['EN','en','This is “Som Wang”, Make a Wish Come True. The Yi Peng lanterns carry your wish for work, study or love.',''],['中文','zh','这款叫“心想事成”，图案是清迈天灯，帮您实现愿望。','Zhè kuǎn jiào “xīn xiǎng shì chéng”, tú’àn shì Qīngmài tiāndēng, bāng nín shíxiàn yuànwàng.'],['ไทย','th','ลายนี้ชื่อ “สมหวัง” ค่ะ เป็นโคมยี่เป็งลอยเหนือพระธาตุ ขอให้สมหวังทุกเรื่องที่ตั้งใจนะคะ',''],['เล่า','en','We designed this ourselves, from the Yi Peng lantern night in Chiang Mai.','']]},
 brave:{c:'var(--brave)',img:'klahan.webp',name:'กล้าหาญ · Courage',zh:'勇气',one:'มีกำลังใจ กล้าก้าวไปข้างหน้า',keys:['Courage','Tha Phae Gate','New start','塔佩门 · 加油'],
  price:[['1 ชิ้น','180 บาท',''],['โปร 3 ชิ้น','500 บาท','ประหยัด 40']],
  detail:[['ประเภท','ถุงผ้าปักลาย (โอมาโมริ) มีเชือกผูกปม'],['สีผ้า','ขาวงาช้าง'],['สีเชือก','สีส้ม'],['บรรจุภัณฑ์','การ์ดภาพประตูเมือง ใส่ซองใส'],['วิธีใช้','แขวนกระเป๋า พวงกุญแจ หรือพกในกระเป๋าสตางค์']],
  story:[['แรงบันดาลใจ','ประตูท่าแพคือประตูเมืองเก่าทางทิศตะวันออกของเชียงใหม่ เป็นจุดที่นักท่องเที่ยวแทบทุกคนต้องมาถ่ายรูป และมีนกพิราบบินอยู่เต็มลาน ในอดีตประตูเมืองคือทางเข้าออก การก้าวออกจากประตูจึงเหมือนการออกไปเจอโลกใหม่'],['ทีมเราออกแบบอย่างไร','เราวาดบานประตูที่เปิดกว้าง มีทางเดินนำไปสู่เจดีย์ เหมือนเป้าหมายที่รออยู่ข้างหน้า นกพิราบบินออกไปอย่างอิสระ และดอกราชพฤกษ์สีเหลืองห้อยอยู่สองข้าง เพื่อให้กำลังใจคนที่กำลังจะก้าวไปข้างหน้า'],['เล่าให้ลูกค้าฟังสั้น ๆ','“ประตูเปิดแล้ว ก้าวออกไปได้เลย ใบนี้ให้ความกล้ากับทุกการเริ่มต้นใหม่”']],
  mean:[['ประตูเปิดกว้าง','เปิดรับโอกาสและเส้นทางใหม่'],['กำแพงอิฐ','ความแข็งแรง มั่นคง ไม่หวั่นไหว'],['ทางเดินสู่เจดีย์','ก้าวไปทีละก้าวสู่เป้าหมาย'],['นกพิราบ','อิสระ และความกล้าที่จะบิน'],['ดอกราชพฤกษ์สีเหลือง','ความรุ่งเรือง ดอกไม้ประจำชาติไทย'],['เชือกสีส้ม','พลัง และความกระตือรือร้น']],
  who:['เริ่มงานใหม่','ย้ายบ้าน / ย้ายเมือง','เดินทางไกลครั้งแรก','เปิดธุรกิจ','ช่วงที่ต้องการกำลังใจ'],
- lines:[['EN','en','This is “Kla Han”, Courage. Tha Phae Gate opens to a new path, perfect for a new job or a big step.',''],['中文','zh','这款叫“勇气”，图案是清迈塔佩门，打开新的道路，给您勇气和力量。','Zhè kuǎn jiào “yǒngqì”, tú’àn shì Qīngmài Tǎpèi Mén, dǎkāi xīn de dàolù, gěi nín yǒngqì hé lìliàng.'],['ไทย','th','ลายนี้ชื่อ “กล้าหาญ” ค่ะ เป็นประตูท่าแพที่เปิดสู่เส้นทางใหม่ ขอให้มีกำลังใจในทุกก้าวนะคะ',''],['เล่า','en','We designed this ourselves, from Tha Phae Gate. The open gate means a brave new path.','']]},
+ lines:[['EN','en','This is “Kla Han”, Courage. Tha Phae Gate opens to a new path, perfect for a new journey or a big step.',''],['中文','zh','这款叫“勇气”，图案是清迈塔佩门，打开新的道路，给您勇气和力量。','Zhè kuǎn jiào “yǒngqì”, tú’àn shì Qīngmài Tǎpèi Mén, dǎkāi xīn de dàolù, gěi nín yǒngqì hé lìliàng.'],['ไทย','th','ลายนี้ชื่อ “กล้าหาญ” ค่ะ เป็นประตูท่าแพที่เปิดสู่เส้นทางใหม่ ขอให้มีกำลังใจในทุกก้าวนะคะ',''],['เล่า','en','We designed this ourselves, from Tha Phae Gate. The open gate means a brave new path.','']]},
 safe:{c:'var(--safe)',img:'khumkhrong.webp',name:'คุ้มครอง · Protection',zh:'平安守护',one:'คุ้มครองให้ปลอดภัย แคล้วคลาด',keys:['Protection','Doi Suthep','Safe travel','双龙寺 · 保佑'],
  price:[['1 ชิ้น','180 บาท',''],['โปร 3 ชิ้น','500 บาท','ประหยัด 40']],
  detail:[['ประเภท','ถุงผ้าปักลาย (โอมาโมริ) มีเชือกผูกปม'],['สีผ้า','สีฟ้า'],['สีเชือก','สีฟ้าอ่อน'],['บรรจุภัณฑ์','การ์ดลายเมฆ ใส่ซองใส'],['วิธีใช้','แขวนกระเป๋า พวงกุญแจ ในรถ หรือพกในกระเป๋าสตางค์']],
@@ -331,11 +331,11 @@ safe:{c:'var(--safe)',img:'khumkhrong.webp',name:'คุ้มครอง · Pr
  note:'คนจีนรู้จักดอยสุเทพในชื่อ 双龙寺 (ซวงหลงซื่อ แปลว่า วัดมังกรคู่) พูดชื่อนี้แล้วลูกค้าเข้าใจทันที'},
 mag:{c:'var(--gold)',img:'magnet.jpg',name:'แม่เหล็กโคมแห่งความหวัง',zh:'一盞心願',one:'เก็บแสงจากเชียงใหม่ไว้ในทุกวัน',keys:['Lantern magnet','Fridge','Chiang Mai light','天灯冰箱贴'],
  price:[['1 ชิ้น','230 บาท',''],['โปร 3 ชิ้น','600 บาท','ประหยัด 90']],
- detail:[['ประเภท','แม่เหล็กติดตู้เย็น ลายกระจกสี ตัดขอบสีทอง'],['บรรจุภัณฑ์','การ์ดสีพีช พิมพ์ชื่อไทย–จีน ใส่ซองใส'],['วิธีใช้','ติดตู้เย็น หรือกระดานแม่เหล็ก'],['ขายคู่กับ','ลายสมหวัง (ธีมโคมเหมือนกัน)']],
+ detail:[['ประเภท','แม่เหล็กติดตู้เย็น ลายกระจกสี ตัดขอบสีทอง'],['วัสดุ','โพลิเมอร์เรซิ่น (Polymer Resin)'],['บรรจุภัณฑ์','การ์ดสีพีช พิมพ์ชื่อไทย–จีน ใส่ซองใส'],['วิธีใช้','ติดตู้เย็น หรือกระดานแม่เหล็ก'],['ขายคู่กับ','ลายสมหวัง (ธีมโคมเหมือนกัน)']],
  story:[['แรงบันดาลใจ','ภาพคือช่วงเวลาที่ผู้คนยืนริมน้ำ ช่วยกันปล่อยโคมขึ้นฟ้าในคืนยี่เป็ง โคมนับร้อยดวงลอยเต็มท้องฟ้า มีเจดีย์ของเมืองเก่าอยู่ด้านหลัง'],['ทีมเราออกแบบอย่างไร','เราออกแบบเป็นสไตล์กระจกสี ตัดเส้นขอบสีทอง ให้สีของคืนยี่เป็งสดใสเหมือนมีแสงลอดผ่าน และใส่ตัวอักษร CHIANG MAI · SABAI MAI เป็นของที่ระลึกจากร้านเรา'],['เล่าให้ลูกค้าฟังสั้น ๆ','“ติดไว้ที่ตู้เย็น ทุกเช้าที่เห็น ก็ได้นึกถึงแสงโคมของเชียงใหม่”']],
  mean:[['โคมลอยเต็มฟ้า','ความหวังของทุกคน'],['คนปล่อยโคมริมน้ำ','ความทรงจำที่เชียงใหม่'],['เจดีย์ด้านหลัง','เมืองเก่าเชียงใหม่'],['อักษรทอง','ของที่ระลึกจาก Sabai Mai']],
  who:['ของฝากเพื่อนร่วมงาน','คนที่ชอบสะสมแม่เหล็ก','ซื้อคู่กับสมหวัง','ซื้อหลายชิ้นเป็นของฝาก'],
- lines:[['EN','en','This is a lantern magnet, 230 baht, or 3 for 600 baht. Keep Chiang Mai’s light with you every day.',''],['中文','zh','这是天灯冰箱贴，“把清迈的光，带回日常”，和心想事成御守很搭。','Zhè shì tiāndēng bīngxiāngtiē, “bǎ Qīngmài de guāng, dài huí rìcháng”, hé xīn xiǎng shì chéng yùshǒu hěn dā.'],['ไทย','th','ชิ้นนี้เป็นแม่เหล็กลายโคมยี่เป็งค่ะ เก็บแสงจากเชียงใหม่ไว้ในทุกวัน ซื้อคู่กับสมหวังก็น่ารักนะคะ','']]}
+ lines:[['EN','en','This is a lantern magnet, 230 baht, or 3 for 600 baht. Keep Chiang Mai’s light with you every day.',''],['中文','zh','这是天灯冰箱贴，“把清迈的光，带回日常”，和心想事成御守很搭。','Zhè shì tiāndēng bīngxiāngtiē, “bǎ Qīngmài de guāng, dài huí rìcháng”, hé xīn xiǎng shì chéng yùshǒu hěn dā.'],['วัสดุ','en','It’s made of polymer resin.',''],['วัสดุ','zh','这是聚合物树脂做的。','Zhè shì jùhéwù shùzhī zuò de.'],['ไทย','th','ชิ้นนี้เป็นแม่เหล็กลายโคมยี่เป็งค่ะ เก็บแสงจากเชียงใหม่ไว้ในทุกวัน ซื้อคู่กับสมหวังก็น่ารักนะคะ','']]}
 };
 const panel=(k,d)=>`<div class="panel" id="p-${k}" style="--c:${d.c}"${k==='brave'||k==='safe'?' hidden':''}>
  <div class="hero"${k==='mag'?' style="margin-top:0"':''}><img src="${d.img}" alt="${esc(d.name)}"${k==='mag'?' style="border-radius:10px;filter:none"':''}><div><h2>${esc(d.name)}</h2><p class="zhn" lang="zh">${esc(d.zh)}</p><p class="one">${esc(d.one)}</p><div class="chips">${d.keys.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>
@@ -374,7 +374,8 @@ document.getElementById('zhrows').innerHTML=zh.map(r=>`<div class="cell"><div cl
 const faq=[
  ['โอมาโมริคืออะไร','A lucky charm bag from Japan, designed in Chiang Mai.','源自日本的护身符，清迈设计。'],
  ['ใช้ยังไง','Hang it on your bag or keys, or keep it in your wallet.','挂在包包、钥匙上，或放在钱包里。'],
- ['เปิดดูข้างในได้ไหม','Best not to open it, so the luck stays inside.','建议不要打开，好运会留在里面。']
+ ['เปิดดูข้างในได้ไหม','Best not to open it, so the luck stays inside.','建议不要打开，好运会留在里面。'],
+ ['แม่เหล็กทำจากอะไร','It’s made of polymer resin.','这是聚合物树脂做的。']
 ];
 document.getElementById('faqrows').innerHTML=faq.map((r,i)=>`<details${i===0?' open':''}><summary>${esc(r[0])}</summary><div class="cell" style="--c:var(--tint)"><span class="lang">EN</span><div class="tx"><p class="ln" lang="en">${esc(r[1])}</p></div>${btn('en','ฟังภาษาอังกฤษ')}</div><div class="cell" style="--c:var(--tint)"><span class="lang">中文</span><div class="tx"><p class="ln" lang="zh">${esc(r[2])}</p></div>${btn('zh','ฟังภาษาจีน')}</div></details>`).join('');
 
