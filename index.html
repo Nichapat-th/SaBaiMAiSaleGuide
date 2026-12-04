@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabai Mai Sale Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday staff tool that feels like a native iPhone app
+   IDEA an iOS Settings-style app: grouped inset lists, segmented control, tab bar
+   PICTURE the product cards (3 omamori + magnet) as the first grouped section
+   COLOUR system grey grounds, white cards, Sabai Mai green as the tint, gold for prices
+   TYPE San Francisco (system), Noto Sans Thai / SC as fallbacks
+   LAYOUT one column up to 720px; big section titles; inside each product: price, details, story, meaning, who, phrases */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#000,#fff);--sec:light-dark(rgba(60,60,67,.62),rgba(235,235,245,.62));--sep:light-dark(rgba(60,60,67,.2),rgba(84,84,88,.65));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--tint:light-dark(#2e7d4f,#5fd18e);--gold:light-dark(#a8730f,#f0bf4c);--wish:light-dark(#2a347a,#9aa6ff);--brave:light-dark(#c8381f,#ff8a6e);--safe:light-dark(#1f74c4,#6cb8ff);--bar:light-dark(rgba(249,249,249,.86),rgba(22,22,24,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+p{margin:0}
+img{max-width:100%;display:block}
+[lang=zh]{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.page{max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sec{padding-top:34px}
+.sech{display:flex;gap:12px;align-items:center;margin:0 4px 12px}
+.sech .ico{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--ic,var(--tint))}
+.sech .ico svg{width:22px;height:22px}
+.sech h2{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:0}
+.sech p{font-size:14px;color:var(--sec)}
+.h3{display:flex;gap:8px;align-items:center;font-size:17px;font-weight:700;margin:22px 4px 8px}
+.h3 svg{width:20px;height:20px;color:var(--c,var(--tint))}
+.sh{font-size:13px;color:var(--sec);margin:18px 16px 7px}
+.sf{font-size:13px;color:var(--sec);margin:7px 16px 0;line-height:1.45}
+.group{background:var(--card);border-radius:12px;overflow:hidden}
+.cell{display:flex;gap:12px;align-items:center;padding:11px 16px;position:relative;min-height:44px}
+.cell+.cell::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.cell .tx{flex:1}
+.ln{font-weight:600;line-height:1.38}
+.sub{font-size:15px;color:var(--sec)}
+.say{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--fill);color:var(--tint);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
+.say svg{width:18px;height:18px}
+.say.on{background:var(--tint);color:var(--card);transform:scale(1.08)}
+.say:focus-visible,.seg button:focus-visible,.tab a:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+.price{color:var(--gold);font-weight:700;white-space:nowrap}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff;background:var(--tint);margin-right:6px;vertical-align:2px}
+.badge.g{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep);padding-top:env(safe-area-inset-top,0px)}
+.nav .page{display:flex;align-items:center;justify-content:space-between;height:48px;gap:12px}
+.nav b{font-size:17px;font-weight:600;letter-spacing:.02em}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{font-family:inherit;font-size:13px;font-weight:500;line-height:1;border:0;background:transparent;color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer;min-height:30px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.big{padding:14px 0 0}
+.big .eyebrow{font-size:15px;color:var(--tint);font-weight:600}
+.big h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:2px 0 6px}
+.big p{color:var(--sec);font-size:15px;max-width:52ch}
+.vchips{display:flex;gap:6px;flex-wrap:wrap}
+.vchips span{font-size:13px;padding:3px 9px;border-radius:12px;background:var(--fill);color:var(--sec)}
+.vchips .ok{background:color-mix(in srgb,var(--tint) 16%,transparent);color:var(--tint);font-weight:600}
+.toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px}
+.toc a{flex:none;font-size:14px;font-weight:600;color:var(--tint);background:var(--card);border-radius:16px;padding:7px 13px;text-decoration:none}
+</style>
+<header class="nav"><div class="page">
+  <b>SABAI MAI</b>
+  <div class="seg" role="group" aria-label="ความเร็วเสียง"><button id="slow" aria-pressed="true">ช้า</button><button id="norm" aria-pressed="false">ปกติ</button></div>
+</div></header>
+
+<main class="page">
+  <section class="big">
+    <p class="eyebrow">คู่มือพนักงาน</p>
+    <h1>Sale Guide</h1>
+    <p>โอมาโมริ 3 ลาย และแม่เหล็กโคม ทุกชิ้นทีมเราออกแบบเอง แตะปุ่มลำโพงเพื่อฟังวิธีพูด อังกฤษ จีน ไทย</p>
+    <nav class="toc" aria-label="สารบัญ"><a href="#products">สินค้า</a><a href="#price">ราคา & โปร</a><a href="#open">สคริปต์</a><a href="#omamori">รายละเอียดโอมาโมริ</a><a href="#magnet">รายละเอียดแม่เหล็ก</a><a href="#talk">วิธีพูด</a><a href="#tips">ทริค</a><a href="#faq">คำถาม</a></nav>
+  </section>
+  <p class="sh">เสียงในเครื่องนี้</p>
+  <div class="group"><div class="cell"><div class="tx vchips" id="voice" aria-live="polite"><span>กำลังตรวจเสียง…</span></div></div></div>
+
+<style>
+.prod{display:grid;gap:12px}
+.pc{background:var(--card);border-radius:12px;padding:14px 16px 16px;text-decoration:none;color:var(--ink);display:block}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.pc .top b{font-size:17px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.th{background:var(--card2);border-radius:10px;padding:10px 6px 8px;text-align:center;text-decoration:none;color:var(--ink)}
+.th img{height:120px;width:auto;margin-inline:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.th p{font-size:14px;font-weight:600;margin-top:6px}
+.th span{font-size:12px;color:var(--sec)}
+.mg{display:flex;gap:14px;align-items:center}
+.mg img{width:84px;border-radius:8px}
+.mg>div{flex:1}
+.chev{color:var(--sec);font-size:22px}
+</style>
+  <section class="sec" id="products">
+    <div class="sech"><span class="ico" data-i="bag"></span><div><h2>สินค้าของเรา</h2><p>มี 2 สินค้า แตะเพื่อดูรายละเอียด</p></div></div>
+    <div class="prod">
+      <div class="pc">
+        <div class="top"><b><span class="badge">1</span>โอมาโมริ (ถุงนำโชค) 3 ลาย</b></div>
+        <div class="thumbs">
+          <a class="th" href="#omamori" data-pick="wish"><img src="somwang.webp" alt="ลายสมหวัง"><p>สมหวัง</p><span>Make a Wish</span></a>
+          <a class="th" href="#omamori" data-pick="brave"><img src="klahan.webp" alt="ลายกล้าหาญ"><p>กล้าหาญ</p><span>Courage</span></a>
+          <a class="th" href="#omamori" data-pick="safe"><img src="khumkhrong.webp" alt="ลายคุ้มครอง"><p>คุ้มครอง</p><span>Protection</span></a>
+        </div>
+      </div>
+      <a class="pc mg" href="#magnet"><img src="magnet.jpg" alt="แม่เหล็กโคมแห่งความหวัง"><div><b><span class="badge g">2</span>แม่เหล็กโคมแห่งความหวัง</b><p class="sub">ลายกระจกสี ขอบทอง ขายคู่กับลายสมหวัง</p></div><span class="chev" aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+<style>
+.pr .amt{font-size:20px;font-weight:700;color:var(--gold);white-space:nowrap}
+.pr .save{font-size:12px;font-weight:700;color:#fff;background:var(--tint);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.pr .hot{background:color-mix(in srgb,var(--tint) 9%,var(--card))}
+.pr .gh{font-weight:700;font-size:16px}
+</style>
+  <section class="sec" id="price">
+    <div class="sech"><span class="ico" data-i="tag" style="--ic:var(--gold)"></span><div><h2>ราคา & โปรโมชัน</h2><p>บอกโปรทุกครั้ง ลูกค้าส่วนใหญ่ชอบซื้อเป็นของฝาก</p></div></div>
+    <div class="group pr">
+      <div class="cell"><span class="badge">1</span><span class="tx gh">โอมาโมริ (ถุงนำโชค)</span></div>
+      <div class="cell"><span class="tx">1 ชิ้น</span><span class="amt">180 บาท</span></div>
+      <div class="cell hot"><span class="tx"><b>โปร 3 ชิ้น</b></span><span class="save">ประหยัด 40</span><span class="amt">500 บาท</span></div>
+    </div>
+    <p class="sf">ลูกค้าหยิบ 2 ชิ้น (360 บาท) บอกว่าเพิ่มอีกชิ้นจ่ายแค่ 140 บาท</p>
+    <div class="group pr" style="margin-top:14px">
+      <div class="cell"><span class="badge g">2</span><span class="tx gh">แม่เหล็กโคมแห่งความหวัง</span></div>
+      <div class="cell"><span class="tx">1 ชิ้น</span><span class="amt">230 บาท</span></div>
+      <div class="cell hot"><span class="tx"><b>โปร 3 ชิ้น</b></span><span class="save">ประหยัด 90</span><span class="amt">600 บาท</span></div>
+    </div>
+    <p class="sh">บอกโปรเป็นภาษาอังกฤษ / จีน</p>
+    <div class="group">
+      <div class="cell"><div class="tx"><p class="ln" lang="en">Omamori are 180 baht each, or 3 for 500 baht.</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><div class="tx"><p class="ln" lang="en">Magnets are 230 baht each, or 3 for 600 baht.</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><div class="tx"><p class="ln" lang="zh">御守每个180泰铢，三个500泰铢。</p><p class="sub">yùshǒu měi gè yìbǎi bāshí tàizhū, sān gè wǔbǎi tàizhū</p></div><button class="say" data-l="zh" aria-label="ฟังภาษาจีน"></button></div>
+      <div class="cell"><div class="tx"><p class="ln" lang="zh">冰箱贴每个230泰铢，三个600泰铢。</p><p class="sub">bīngxiāngtiē měi gè èrbǎi sānshí tàizhū, sān gè liùbǎi tàizhū</p></div><button class="say" data-l="zh" aria-label="ฟังภาษาจีน"></button></div>
+    </div>
+  </section>
+
+<style>
+.no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--sec)}
+.cell.now{background:color-mix(in srgb,var(--tint) 10%,var(--card))}
+.cell.now .no{background:var(--tint);color:var(--card)}
+.act{display:block;width:100%;border:0;background:var(--card);color:var(--tint);font-family:inherit;font-size:17px;font-weight:600;padding:13px 16px;text-align:center;border-radius:12px;cursor:pointer;margin-top:10px;min-height:44px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{background:var(--card);border-radius:12px;padding:12px;display:grid;gap:6px;align-content:start}
+.st i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.st b{font-size:16px}
+.st .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.st .ln{font-weight:400;font-size:14px;color:var(--sec)}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+  <section class="sec" id="open">
+    <div class="sech"><span class="ico" data-i="chat"></span><div><h2>สคริปต์เปิดการขาย</h2><p>ภาษาอังกฤษ 7 ประโยค พูดตามลำดับได้เลย</p></div></div>
+    <div class="group" id="script">
+      <div class="cell"><span class="no">1</span><div class="tx"><p class="sub">ทักทาย</p><p class="ln" lang="en">Sawadee ka! Welcome to Sabai Mai.</p><p class="sub">สวัสดีค่ะ! เวลคัม ทู สบายใหม่</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><span class="no">2</span><div class="tx"><p class="sub">บอกว่าคืออะไร</p><p class="ln" lang="en">This is omamori, a Chiang Mai lucky bag.</p><p class="sub">ดิส อิส โอมาโมริ, อะ เชียงใหม่ ลัคกี้ แบ็ก</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><span class="no">3</span><div class="tx"><p class="sub">บอก 3 ลาย</p><p class="ln" lang="en">We have 3 designs: Wish, Courage, Protection.</p><p class="sub">วี แฮฟ ทรี ดีไซน์ส: วิช, เคอเรจ, โพรเทคชั่น</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><span class="no">4</span><div class="tx"><p class="sub">บอกราคา + โปรโมชัน</p><p class="ln" lang="en">180 baht each, or 3 for 500 baht.</p><p class="sub">วันฮันเดรด เอททีตี้ บาท อีช, ออร์ ทรี ฟอร์ ไฟว์ฮันเดรด บาท</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><span class="no">5</span><div class="tx"><p class="sub">ถามความต้องการ</p><p class="ln" lang="en">What would you like luck for?</p><p class="sub">วอท วู้ด ยู ไลค์ ลัค ฟอร์?</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><span class="no">6</span><div class="tx"><p class="sub">แนะนำแม่เหล็ก</p><p class="ln" lang="en">This lantern magnet is 230 baht, or 3 for 600 baht.</p><p class="sub">ดิส แลนเทิร์น แม็กเน็ท อิส ทูฮันเดรด เธอร์ตี้ บาท, ออร์ ทรี ฟอร์ ซิกซ์ฮันเดรด บาท</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+      <div class="cell"><span class="no">7</span><div class="tx"><p class="sub">ปิดการขาย</p><p class="ln" lang="en">Thank you ka! Good luck!</p><p class="sub">แธงค์ กิ้ว ค่ะ! กู๊ด ลัค!</p></div><button class="say" data-l="en" aria-label="ฟัง"></button></div>
+    </div>
+    <button class="act" id="playall">▶︎ ฟังทั้งหมด</button>
+    <p class="sh">ลูกค้าจีน พูดสั้น ๆ</p>
+    <div class="group"><div class="cell"><div class="tx"><p class="ln" lang="zh">萨瓦迪卡！这是御守，清迈幸运福袋，每个180泰铢，三个500泰铢。</p><p class="sub">Sàwǎdíkǎ! Zhè shì yùshǒu, Qīngmài xìngyùn fúdài, měi gè yìbǎi bāshí tàizhū, sān gè wǔbǎi tàizhū.</p></div><button class="say" data-l="zh" aria-label="ฟังภาษาจีน"></button></div></div>
+    <p class="sh">ขายง่ายใน 4 ขั้น</p>
+    <div class="steps">
+      <div class="st" style="--c:var(--tint)"><i>1</i><b>ยิ้ม ทักทาย</b><div class="row"><p class="ln" lang="en">Sawadee ka!</p><button class="say" data-l="en" aria-label="ฟัง"></button></div></div>
+      <div class="st" style="--c:var(--brave)"><i>2</i><b>ให้จับของ</b><div class="row"><p class="ln" lang="en">Please, touch it.</p><button class="say" data-l="en" aria-label="ฟัง"></button></div></div>
+      <div class="st" style="--c:var(--safe)"><i>3</i><b>เล่าเรื่องลาย</b><div class="row"><p class="ln" lang="en">We designed it ourselves.</p><button class="say" data-l="en" aria-label="ฟัง"></button></div></div>
+      <div class="st" style="--c:var(--wish)"><i>4</i><b>ให้เลือกลาย</b><div class="row"><p class="ln" lang="en">Wish, Courage or Protection?</p><button class="say" data-l="en" aria-label="ฟัง"></button></div></div>
+    </div>
+  </section>
+
+<style>
+.dseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.dseg button{padding:9px 6px;font-size:14px}
+.hero{background:var(--card);border-radius:12px;padding:18px 16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;margin-top:12px}
+.hero img{max-height:220px;width:auto;margin-inline:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22))}
+.hero h2{font-size:26px;line-height:1.15;margin:0 0 2px;color:var(--c)}
+.hero .zhn{font-size:17px;color:var(--sec)}
+.hero .one{margin-top:8px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);font-weight:600}
+.kv .k{flex:none;width:100px;color:var(--sec);font-size:15px}
+.kv .v{flex:1;font-size:16px}
+.pp .amt{font-size:19px;font-weight:700;color:var(--gold);white-space:nowrap}
+.pp .save{font-size:12px;font-weight:700;color:#fff;background:var(--tint);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.story{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:14px}
+.story .own{justify-self:start;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:10px;padding:3px 10px}
+.story h4{margin:0 0 3px;font-size:15px;color:var(--c)}
+.story p{font-size:16px;line-height:1.65}
+.mean .cell{align-items:flex-start}
+.mean .dot{flex:none;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);display:grid;place-items:center;font-size:13px;font-weight:700}
+.mean b{display:block}
+.mean span.sub{display:block}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who span{background:var(--card);border-radius:12px;padding:9px 12px;font-size:15px;border-left:4px solid var(--c)}
+.lang{flex:none;width:38px;font-size:12px;font-weight:700;color:var(--c)}
+.panel[hidden]{display:none}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero .chips{justify-content:center}.hero img{max-height:200px}}
+</style>
+  <section class="sec" id="omamori">
+    <div class="sech"><span class="ico" data-i="info"></span><div><h2>รายละเอียดโอมาโมริ</h2><p>เลือกลายด้านล่าง ดูราคา รายละเอียด เรื่องราว และประโยคขาย</p></div></div>
+    <div class="seg dseg" role="tablist" aria-label="เลือกลาย">
+      <button role="tab" data-d="wish" aria-pressed="true">สมหวัง</button><button role="tab" data-d="brave" aria-pressed="false">กล้าหาญ</button><button role="tab" data-d="safe" aria-pressed="false">คุ้มครอง</button>
+    </div>
+    <div id="panels"></div>
+  </section>
+
+  <section class="sec" id="magnet">
+    <div class="sech"><span class="ico" data-i="info" style="--ic:var(--gold)"></span><div><h2>รายละเอียดแม่เหล็ก</h2><p>สินค้าแยกจากโอมาโมริ ขายคู่กับลายสมหวัง</p></div></div>
+    <div id="magpanel"></div>
+  </section>
+
+<style>
+.tipc .ic{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+.faq details{border-top:.5px solid var(--sep)}
+.faq details:first-child{border-top:0}
+.faq summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"›";color:var(--sec);font-size:20px;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(90deg)}
+.faq .cell{background:var(--card2);margin:0 12px 8px;border-radius:10px}
+.faq .cell::before{display:none}
+</style>
+  <section class="sec" id="talk">
+    <div class="sech"><span class="ico" data-i="mega" style="--ic:var(--brave)"></span><div><h2>วิธีพูดแบบนักเชียร์ขาย</h2><p>หัวใจคือ ยิ้ม ให้จับ เล่าเรื่อง ให้เลือก</p></div></div>
+    <div class="group" id="talkrows"></div>
+    <p class="sh">ลูกค้าจีน ประโยคสั้นที่ใช้บ่อย</p>
+    <div class="group" id="zhrows"></div>
+  </section>
+
+  <section class="sec" id="tips">
+    <div class="sech"><span class="ico" data-i="bulb" style="--ic:var(--safe)"></span><div><h2>ทริคการขาย</h2><p>เลือกลายให้ตรงใจ และสิ่งที่ควรทำ</p></div></div>
+    <p class="sh">เลือกลายให้ลูกค้า</p>
+    <div class="group tipc">
+      <div class="cell"><span class="ic" style="background:var(--wish)">1</span><div class="tx">อยากสมหวัง มีเป้าหมาย → <b style="color:var(--wish)">สมหวัง</b></div></div>
+      <div class="cell"><span class="ic" style="background:var(--brave)">2</span><div class="tx">เริ่มต้นสิ่งใหม่ ต้องการกำลังใจ → <b style="color:var(--brave)">กล้าหาญ</b></div></div>
+      <div class="cell"><span class="ic" style="background:var(--safe)">3</span><div class="tx">เดินทาง หรือซื้อฝากครอบครัว → <b style="color:var(--safe)">คุ้มครอง</b></div></div>
+      <div class="cell"><span class="ic" style="background:var(--tint)">★</span><div class="tx">อยากได้ของที่ระลึกเชียงใหม่ → แนะนำครบ 3 ลาย (โปร 3 ชิ้น 500 บาท)</div></div>
+      <div class="cell"><span class="ic" style="background:var(--gold)">+</span><div class="tx">ลูกค้าเลือกสมหวัง → ชวนดูแม่เหล็กโคมคู่กัน</div></div>
+    </div>
+    <p class="sh">ทริคเล็ก ๆ</p>
+    <div class="group tipc">
+      <div class="cell"><div class="tx">ยิ้ม แล้วทัก “Sawadee ka” ก่อนเสมอ</div></div>
+      <div class="cell"><div class="tx"><b>บอกโปรทุกครั้ง:</b> โอมาโมริ 3 ชิ้น 500 บาท · แม่เหล็ก 3 ชิ้น 600 บาท</div></div>
+      <div class="cell"><div class="tx">ยื่นของให้ลูกค้าจับ งานปักสวย จับแล้วอยากได้</div></div>
+      <div class="cell"><div class="tx">ถาม “For you or a gift?” แล้วแนะนำลายให้ตรง</div></div>
+      <div class="cell"><div class="tx">เล่าเรื่องลายสั้น ๆ 1–2 ประโยค ชี้ส่วนต่าง ๆ บนลายประกอบ</div></div>
+    </div>
+    <p class="sh">ทำ / ไม่ทำ</p>
+    <div class="group tipc">
+      <div class="cell"><span class="ic" style="background:var(--tint)">✓</span><div class="tx">ยิ้ม สบตา ถือของให้เห็นลายชัด</div></div>
+      <div class="cell"><span class="ic" style="background:var(--tint)">✓</span><div class="tx">พูดชื่อลายภาษาไทยก่อน แล้วบอกความหมาย เช่น “Som Wang, means Make a Wish”</div></div>
+      <div class="cell"><span class="ic" style="background:var(--brave)">✕</span><div class="tx">ยืนเล่นมือถือ เดินตามลูกค้า หรือพูดยาวเกินไป</div></div>
+      <div class="cell"><span class="ic" style="background:var(--brave)">✕</span><div class="tx">สัญญาว่าจะโชคดีแน่นอน หรือพูดเกินจริง</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="sech"><span class="ico" data-i="q" style="--ic:var(--wish)"></span><div><h2>คำถามที่ลูกค้าถามบ่อย</h2><p>แตะคำถามเพื่อดูคำตอบ</p></div></div>
+    <div class="group faq" id="faqrows"></div>
+    <p class="sf" style="margin-bottom:24px">ถ้าเครื่องไม่มีเสียงภาษาใด ปุ่มจะใช้เสียงเริ่มต้นของเครื่องแทน · SABAI MAI Chiang Mai</p>
+  </section>
+</main>
+
+<style>
+.tab{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab .page{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:56px}
+.tab a{display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--sec);font-size:11px;font-weight:500}
+.tab a.on{color:var(--tint)}
+.tab svg{width:24px;height:24px}
+</style>
+<nav class="tab" aria-label="เมนู"><div class="page">
+  <a href="#price"><span data-i="tag"></span>ราคา</a>
+  <a href="#open"><span data-i="chat"></span>สคริปต์</a>
+  <a href="#omamori"><span data-i="bag"></span>โอมาโมริ</a>
+  <a href="#magnet"><span data-i="info"></span>แม่เหล็ก</a>
+  <a href="#talk"><span data-i="mega"></span>วิธีพูด</a>
+</div></nav>
+
+<script>
+{
+const I={
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ bag:'<path d="M7 4h10l2 4v12H5V8z"/><circle cx="12" cy="8" r="1.6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ mega:'<path d="M3 10v4h3l6 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14M12 17.5h.01"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 5v16"/>',
+ spark:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c1.8.8 3 2.6 3 6"/>',
+ list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(l,a)=>`<button class="say" data-l="${l}" aria-label="${a}"></button>`;
+const h3=(i,t)=>`<h3 class="h3">${svg(i)}${esc(t)}</h3>`;
+
+const D={
+wish:{c:'var(--wish)',img:'somwang.webp',name:'สมหวัง · Make a Wish',zh:'心想事成',one:'ขอให้สมหวังในสิ่งที่ตั้งใจ',keys:['Wish','Lanterns','Dreams come true','天灯 · 许愿'],
+ price:[['1 ชิ้น','180 บาท',''],['โปร 3 ชิ้น','500 บาท','ประหยัด 40']],
+ detail:[['ประเภท','ถุงผ้าปักลาย (โอมาโมริ) มีเชือกผูกปม'],['สีผ้า','กรมท่า เหมือนท้องฟ้ายามค่ำคืน'],['สีเชือก','สีทอง'],['บรรจุภัณฑ์','การ์ดภาพโคมยี่เป็ง ใส่ซองใส'],['วิธีใช้','แขวนกระเป๋า พวงกุญแจ หรือพกในกระเป๋าสตางค์']],
+ story:[['แรงบันดาลใจ','ทุกปีช่วงเทศกาลยี่เป็ง ซึ่งมักตรงกับเดือนพฤศจิกายน ท้องฟ้าเชียงใหม่จะเต็มไปด้วยโคมลอยนับพันดวง คนเชียงใหม่เชื่อว่าการปล่อยโคม คือการปล่อยเรื่องไม่ดีออกไป และส่งคำอธิษฐานขึ้นไปบนฟ้า'],['ทีมเราออกแบบอย่างไร','เราอยากให้ลูกค้าพกช่วงเวลาพิเศษนั้นติดตัวไปได้ทุกวัน จึงปักภาพโคมลอยเหนือพระธาตุสีทอง บนผ้าสีกรมท่าเหมือนท้องฟ้าคืนยี่เป็ง มีกระทงดอกบัวลอยอยู่บนน้ำที่สะท้อนแสงทอง'],['เล่าให้ลูกค้าฟังสั้น ๆ','“ใบนี้คือคืนยี่เป็งของเชียงใหม่ ทุกครั้งที่หยิบขึ้นมา ให้นึกถึงคำอธิษฐานของเรา”']],
+ mean:[['โคมลอย 3 ดวง','คำอธิษฐานที่ลอยขึ้นไปบนฟ้า'],['ดาวสีทอง','ความหวัง และแสงนำทาง'],['เจดีย์สีทอง','สิ่งศักดิ์สิทธิ์ที่คอยอวยพร'],['กระทงดอกบัวบนน้ำ','การเริ่มต้นใหม่ที่บริสุทธิ์'],['ภูเขาและต้นไม้','เมืองเชียงใหม่ที่ล้อมด้วยดอย'],['ผ้ากรมท่า เชือกทอง','ท้องฟ้ายามค่ำ และโชคดีที่ส่องประกาย']],
+ who:['ตั้งเป้าหมายปีใหม่','สอบ / เรียนต่อ','สัมภาษณ์งาน','ขอพรเรื่องความรัก','คนที่มาเที่ยวยี่เป็ง'],
+ lines:[['EN','en','This is “Som Wang”, Make a Wish. The Yi Peng lanterns carry your wish for work, study or love.',''],['中文','zh','这款叫“心想事成”，图案是清迈天灯，帮您实现愿望。','Zhè kuǎn jiào “xīn xiǎng shì chéng”, tú’àn shì Qīngmài tiāndēng, bāng nín shíxiàn yuànwàng.'],['ไทย','th','ลายนี้ชื่อ “สมหวัง” ค่ะ เป็นโคมยี่เป็งลอยเหนือพระธาตุ ขอให้สมหวังทุกเรื่องที่ตั้งใจนะคะ',''],['เล่า','en','We designed this ourselves, from the Yi Peng lantern night in Chiang Mai.','']]},
+brave:{c:'var(--brave)',img:'klahan.webp',name:'กล้าหาญ · Courage',zh:'勇气',one:'มีกำลังใจ กล้าก้าวไปข้างหน้า',keys:['Courage','Tha Phae Gate','New start','塔佩门 · 加油'],
+ price:[['1 ชิ้น','180 บาท',''],['โปร 3 ชิ้น','500 บาท','ประหยัด 40']],
+ detail:[['ประเภท','ถุงผ้าปักลาย (โอมาโมริ) มีเชือกผูกปม'],['สีผ้า','ขาวงาช้าง'],['สีเชือก','สีส้ม'],['บรรจุภัณฑ์','การ์ดภาพประตูเมือง ใส่ซองใส'],['วิธีใช้','แขวนกระเป๋า พวงกุญแจ หรือพกในกระเป๋าสตางค์']],
+ story:[['แรงบันดาลใจ','ประตูท่าแพคือประตูเมืองเก่าทางทิศตะวันออกของเชียงใหม่ เป็นจุดที่นักท่องเที่ยวแทบทุกคนต้องมาถ่ายรูป และมีนกพิราบบินอยู่เต็มลาน ในอดีตประตูเมืองคือทางเข้าออก การก้าวออกจากประตูจึงเหมือนการออกไปเจอโลกใหม่'],['ทีมเราออกแบบอย่างไร','เราวาดบานประตูที่เปิดกว้าง มีทางเดินนำไปสู่เจดีย์ เหมือนเป้าหมายที่รออยู่ข้างหน้า นกพิราบบินออกไปอย่างอิสระ และดอกราชพฤกษ์สีเหลืองห้อยอยู่สองข้าง เพื่อให้กำลังใจคนที่กำลังจะก้าวไปข้างหน้า'],['เล่าให้ลูกค้าฟังสั้น ๆ','“ประตูเปิดแล้ว ก้าวออกไปได้เลย ใบนี้ให้ความกล้ากับทุกการเริ่มต้นใหม่”']],
+ mean:[['ประตูเปิดกว้าง','เปิดรับโอกาสและเส้นทางใหม่'],['กำแพงอิฐ','ความแข็งแรง มั่นคง ไม่หวั่นไหว'],['ทางเดินสู่เจดีย์','ก้าวไปทีละก้าวสู่เป้าหมาย'],['นกพิราบ','อิสระ และความกล้าที่จะบิน'],['ดอกราชพฤกษ์สีเหลือง','ความรุ่งเรือง ดอกไม้ประจำชาติไทย'],['เชือกสีส้ม','พลัง และความกระตือรือร้น']],
+ who:['เริ่มงานใหม่','ย้ายบ้าน / ย้ายเมือง','เดินทางไกลครั้งแรก','เปิดธุรกิจ','ช่วงที่ต้องการกำลังใจ'],
+ lines:[['EN','en','This is “Kla Han”, Courage. Tha Phae Gate opens to a new path, perfect for a new job or a big step.',''],['中文','zh','这款叫“勇气”，图案是清迈塔佩门，打开新的道路，给您勇气和力量。','Zhè kuǎn jiào “yǒngqì”, tú’àn shì Qīngmài Tǎpèi Mén, dǎkāi xīn de dàolù, gěi nín yǒngqì hé lìliàng.'],['ไทย','th','ลายนี้ชื่อ “กล้าหาญ” ค่ะ เป็นประตูท่าแพที่เปิดสู่เส้นทางใหม่ ขอให้มีกำลังใจในทุกก้าวนะคะ',''],['เล่า','en','We designed this ourselves, from Tha Phae Gate. The open gate means a brave new path.','']]},
+safe:{c:'var(--safe)',img:'khumkhrong.webp',name:'คุ้มครอง · Protection',zh:'平安守护',one:'คุ้มครองให้ปลอดภัย แคล้วคลาด',keys:['Protection','Doi Suthep','Safe travel','双龙寺 · 保佑'],
+ price:[['1 ชิ้น','180 บาท',''],['โปร 3 ชิ้น','500 บาท','ประหยัด 40']],
+ detail:[['ประเภท','ถุงผ้าปักลาย (โอมาโมริ) มีเชือกผูกปม'],['สีผ้า','สีฟ้า'],['สีเชือก','สีฟ้าอ่อน'],['บรรจุภัณฑ์','การ์ดลายเมฆ ใส่ซองใส'],['วิธีใช้','แขวนกระเป๋า พวงกุญแจ ในรถ หรือพกในกระเป๋าสตางค์']],
+ story:[['แรงบันดาลใจ','วัดพระธาตุดอยสุเทพตั้งอยู่บนดอยสุเทพ มองลงมาเห็นทั้งเมืองเชียงใหม่ คนเชียงใหม่ถือเป็นวัดคู่บ้านคู่เมือง ทางขึ้นวัดเป็นบันไดนาคยาว มีพญานาคเฝ้าอยู่สองข้าง ในความเชื่อไทย พญานาคคือผู้พิทักษ์ที่คอยปกป้องผู้คน'],['ทีมเราออกแบบอย่างไร','เราวาดพญานาคสองตัวขนาบบันได นำทางขึ้นสู่เจดีย์ มีฉัตรกางกั้นเหมือนร่มที่คอยปกป้อง บนพื้นฟ้าใสกับเมฆลายไทย ให้ความรู้สึกสงบ ปลอดภัย ทุกที่ที่เดินทางไป'],['เล่าให้ลูกค้าฟังสั้น ๆ','“พญานาคเฝ้าทางขึ้นวัดดอยสุเทพ ใบนี้ให้พกไว้ ให้ผู้พิทักษ์ดูแลเราทุกการเดินทาง”']],
+ mean:[['พญานาค 2 ตัว','ผู้พิทักษ์ เฝ้าทางขึ้นวัด'],['บันไดนาค','เส้นทางที่ปลอดภัย'],['เจดีย์พระธาตุ','สิ่งศักดิ์สิทธิ์คู่เมืองเชียงใหม่'],['ฉัตร (ร่ม)','ปกป้อง คุ้มกันภัย'],['เมฆลายไทยและภูเขา','ความสงบ เดินทางราบรื่น'],['ผ้าและเชือกสีฟ้า','ท้องฟ้าแจ่มใส ใจสงบ']],
+ who:['ก่อนเดินทาง','คนขับรถ','ซื้อฝากพ่อแม่ ผู้สูงอายุ','คนที่รักอยู่ไกลกัน','ลูกค้าจีน (双龙寺)'],
+ lines:[['EN','en','This is “Khum Khrong”, Protection. Doi Suthep temple with its naga guardians keeps you safe. Great for travel or as a gift for family.',''],['中文','zh','这款叫“平安守护”，图案是双龙寺金塔和守护神那伽，保佑您出入平安。','Zhè kuǎn jiào “píng’ān shǒuhù”, tú’àn shì Shuānglóng Sì jīn tǎ hé shǒuhù shén Nàjiā, bǎoyòu nín chūrù píng’ān.'],['ไทย','th','ลายนี้ชื่อ “คุ้มครอง” ค่ะ เป็นพระธาตุดอยสุเทพมีพญานาคเฝ้าบันได ช่วยปกป้องให้เดินทางปลอดภัยนะคะ',''],['เล่า','en','We designed this ourselves, from Doi Suthep temple. The naga guardians protect you.','']],
+ note:'คนจีนรู้จักดอยสุเทพในชื่อ 双龙寺 (ซวงหลงซื่อ แปลว่า วัดมังกรคู่) พูดชื่อนี้แล้วลูกค้าเข้าใจทันที'},
+mag:{c:'var(--gold)',img:'magnet.jpg',name:'แม่เหล็กโคมแห่งความหวัง',zh:'一盞心願',one:'เก็บแสงจากเชียงใหม่ไว้ในทุกวัน',keys:['Lantern magnet','Fridge','Chiang Mai light','天灯冰箱贴'],
+ price:[['1 ชิ้น','230 บาท',''],['โปร 3 ชิ้น','600 บาท','ประหยัด 90']],
+ detail:[['ประเภท','แม่เหล็กติดตู้เย็น ลายกระจกสี ตัดขอบสีทอง'],['บรรจุภัณฑ์','การ์ดสีพีช พิมพ์ชื่อไทย–จีน ใส่ซองใส'],['วิธีใช้','ติดตู้เย็น หรือกระดานแม่เหล็ก'],['ขายคู่กับ','ลายสมหวัง (ธีมโคมเหมือนกัน)']],
+ story:[['แรงบันดาลใจ','ภาพคือช่วงเวลาที่ผู้คนยืนริมน้ำ ช่วยกันปล่อยโคมขึ้นฟ้าในคืนยี่เป็ง โคมนับร้อยดวงลอยเต็มท้องฟ้า มีเจดีย์ของเมืองเก่าอยู่ด้านหลัง'],['ทีมเราออกแบบอย่างไร','เราออกแบบเป็นสไตล์กระจกสี ตัดเส้นขอบสีทอง ให้สีของคืนยี่เป็งสดใสเหมือนมีแสงลอดผ่าน และใส่ตัวอักษร CHIANG MAI · SABAI MAI เป็นของที่ระลึกจากร้านเรา'],['เล่าให้ลูกค้าฟังสั้น ๆ','“ติดไว้ที่ตู้เย็น ทุกเช้าที่เห็น ก็ได้นึกถึงแสงโคมของเชียงใหม่”']],
+ mean:[['โคมลอยเต็มฟ้า','ความหวังของทุกคน'],['คนปล่อยโคมริมน้ำ','ความทรงจำที่เชียงใหม่'],['เจดีย์ด้านหลัง','เมืองเก่าเชียงใหม่'],['อักษรทอง','ของที่ระลึกจาก Sabai Mai']],
+ who:['ของฝากเพื่อนร่วมงาน','คนที่ชอบสะสมแม่เหล็ก','ซื้อคู่กับสมหวัง','ซื้อหลายชิ้นเป็นของฝาก'],
+ lines:[['EN','en','This is a lantern magnet, 230 baht, or 3 for 600 baht. Keep Chiang Mai’s light with you every day.',''],['中文','zh','这是天灯冰箱贴，“把清迈的光，带回日常”，和心想事成御守很搭。','Zhè shì tiāndēng bīngxiāngtiē, “bǎ Qīngmài de guāng, dài huí rìcháng”, hé xīn xiǎng shì chéng yùshǒu hěn dā.'],['ไทย','th','ชิ้นนี้เป็นแม่เหล็กลายโคมยี่เป็งค่ะ เก็บแสงจากเชียงใหม่ไว้ในทุกวัน ซื้อคู่กับสมหวังก็น่ารักนะคะ','']]}
+};
+const panel=(k,d)=>`<div class="panel" id="p-${k}" style="--c:${d.c}"${k==='brave'||k==='safe'?' hidden':''}>
+ <div class="hero"${k==='mag'?' style="margin-top:0"':''}><img src="${d.img}" alt="${esc(d.name)}"${k==='mag'?' style="border-radius:10px;filter:none"':''}><div><h2>${esc(d.name)}</h2><p class="zhn" lang="zh">${esc(d.zh)}</p><p class="one">${esc(d.one)}</p><div class="chips">${d.keys.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>
+ ${h3('tag','ราคา')}<div class="group pp">${d.price.map(p=>`<div class="cell"><span class="tx">${esc(p[0])}</span>${p[2]?`<span class="save">${esc(p[2])}</span>`:''}<span class="amt">${esc(p[1])}</span></div>`).join('')}</div>
+ ${h3('list','รายละเอียดสินค้า')}<div class="group kv">${d.detail.map(r=>`<div class="cell"><span class="k">${esc(r[0])}</span><span class="v">${esc(r[1])}</span></div>`).join('')}</div>
+ ${h3('book','เรื่องราวของลาย')}<div class="story"><span class="own">ทีม Sabai Mai ออกแบบเอง</span>${d.story.map(s=>`<div><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></div>`).join('')}</div>
+ ${h3('spark','ความหมายในลาย')}<div class="group mean">${d.mean.map((m,i)=>`<div class="cell"><span class="dot">${i+1}</span><div class="tx"><b>${esc(m[0])}</b><span class="sub">${esc(m[1])}</span></div></div>`).join('')}</div>
+ ${h3('people','เหมาะกับใคร / ช่วงเวลาไหน')}<div class="who">${d.who.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+ ${h3('chat','พูดกับลูกค้า')}<div class="group">${d.lines.map(l=>`<div class="cell"><span class="lang">${esc(l[0])}</span><div class="tx"><p class="ln" lang="${l[1]}">${esc(l[2])}</p>${l[3]?`<p class="sub">${esc(l[3])}</p>`:''}</div>${btn(l[1],'ฟัง')}</div>`).join('')}</div>
+ ${d.note?`<p class="sf">เคล็ดลับ: ${esc(d.note)}</p>`:''}
+</div>`;
+document.getElementById('panels').innerHTML=['wish','brave','safe'].map(k=>panel(k,D[k])).join('');
+document.getElementById('magpanel').innerHTML=panel('mag',D.mag);
+
+const talk=[
+ ['ลูกค้าเดินผ่าน มองบูธ','Sawadee ka! Lucky bags from Chiang Mai!','ทักก่อนพร้อมไหว้เล็กน้อย ลูกค้าต่างชาติชอบ หยุดดู'],
+ ['ลูกค้าหยุดดู','Please, touch it. Feel the embroidery.','ให้จับของ จับแล้วอยากได้'],
+ ['ชวนคุย','First time in Chiang Mai?','สร้างความเป็นกันเอง ไม่รู้สึกถูกขาย'],
+ ['เล่าเรื่อง','We designed it ourselves. This is Tha Phae Gate.','ของที่มีเรื่องราว ขายง่ายกว่าบอกแค่ราคา'],
+ ['ให้เลือก','Wish, Courage or Protection?','ถามให้เลือก ไม่ถาม “Do you want one?” ที่ตอบได้แค่ No'],
+ ['ลูกค้าเลือกแล้ว','Great choice! Good luck for you.','ชมการเลือก ลูกค้ามั่นใจ'],
+ ['บอกโปรโอมาโมริ','Buy 3 for 500 baht, you save 40 baht!','ลูกค้าหยิบ 1 ชิ้น ชวนเป็น 3 ชิ้น คุ้มกว่า'],
+ ['ลูกค้าหยิบ 2 ชิ้น','Add one more, 3 for 500 baht!','2 ชิ้น 360 บาท เพิ่มอีกชิ้นจ่ายแค่ 140 บาท'],
+ ['บอกโปรแม่เหล็ก','Magnets are 3 for 600 baht, you save 90 baht!','ซื้อเป็นของฝากหลายคน คุ้มที่สุด'],
+ ['เสนอเพิ่ม','One for family too?','ชวนซื้อฝากแบบเบา ๆ ไม่กดดัน'],
+ ['ลูกค้าเลือกสมหวัง','This lantern magnet goes with it, 230 baht.','ขายคู่ ธีมโคมเดียวกัน'],
+ ['ลูกค้าขอคิดก่อน','No problem ka, take your time.','ไม่ตื๊อ ลูกค้ามักกลับมาเอง'],
+ ['ลูกค้าบอกว่าแพง','It’s our own design, only at Sabai Mai.','เน้นว่าเป็นงานออกแบบเฉพาะร้าน'],
+ ['ปิดการขาย','Thank you ka! Good luck!','อวยพรตอนส่งของ ลูกค้าประทับใจ']
+];
+document.getElementById('talkrows').innerHTML=talk.map(r=>`<div class="cell"><div class="tx"><p class="sub" style="color:var(--tint);font-weight:600">${esc(r[0])}</p><p class="ln" lang="en">${esc(r[1])}</p><p class="sub">${esc(r[2])}</p></div>${btn('en','ฟัง')}</div>`).join('');
+
+const zh=[['可以摸摸看','kěyǐ mōmo kàn','จับดูได้เลยค่ะ'],['我们自己设计的','wǒmen zìjǐ shèjì de','ทีมเราออกแบบเองค่ะ'],['您要哪一款？','nín yào nǎ yī kuǎn','เอาลายไหนดีคะ'],['三个500泰铢','sān gè wǔbǎi tàizhū','3 ชิ้น 500 บาทค่ะ'],['也可以买给家人','yě kěyǐ mǎi gěi jiārén','ซื้อฝากครอบครัวก็ได้ค่ะ'],['慢慢看','mànmàn kàn','ค่อย ๆ ดูได้เลยค่ะ'],['谢谢，祝您好运！','xièxie, zhù nín hǎoyùn','ขอบคุณ ขอให้โชคดีค่ะ']];
+document.getElementById('zhrows').innerHTML=zh.map(r=>`<div class="cell"><div class="tx"><p class="ln" lang="zh" style="font-size:19px">${esc(r[0])}</p><p class="sub">${esc(r[1])} · ${esc(r[2])}</p></div>${btn('zh','ฟังภาษาจีน')}</div>`).join('');
+
+const faq=[
+ ['โอมาโมริคืออะไร','A lucky charm bag from Japan, designed in Chiang Mai.','源自日本的护身符，清迈设计。'],
+ ['ใช้ยังไง','Hang it on your bag or keys, or keep it in your wallet.','挂在包包、钥匙上，或放在钱包里。'],
+ ['เปิดดูข้างในได้ไหม','Best not to open it, so the luck stays inside.','建议不要打开，好运会留在里面。']
+];
+document.getElementById('faqrows').innerHTML=faq.map((r,i)=>`<details${i===0?' open':''}><summary>${esc(r[0])}</summary><div class="cell" style="--c:var(--tint)"><span class="lang">EN</span><div class="tx"><p class="ln" lang="en">${esc(r[1])}</p></div>${btn('en','ฟังภาษาอังกฤษ')}</div><div class="cell" style="--c:var(--tint)"><span class="lang">中文</span><div class="tx"><p class="ln" lang="zh">${esc(r[2])}</p></div>${btn('zh','ฟังภาษาจีน')}</div></details>`).join('');
+
+for(const el of document.querySelectorAll('[data-i]'))el.innerHTML=svg(el.dataset.i);
+for(const b of document.querySelectorAll('.say'))b.innerHTML=ICON;
+
+const segs=[...document.querySelectorAll('.dseg button')];
+const show=d=>{for(const b of segs)b.setAttribute('aria-pressed',String(b.dataset.d===d));for(const k of ['wish','brave','safe'])document.getElementById('p-'+k).hidden=k!==d};
+for(const b of segs)b.addEventListener('click',()=>show(b.dataset.d));
+for(const a of document.querySelectorAll('[data-pick]'))a.addEventListener('click',()=>show(a.dataset.pick));
+
+const tabs=[...document.querySelectorAll('.tab a')];
+const marks=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{let i=-1;marks.forEach((m,k)=>{if(m&&m.getBoundingClientRect().top<160)i=k});tabs.forEach((a,k)=>a.classList.toggle('on',k===i))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const synth=window.speechSynthesis;
+const LANG={en:'en-US',zh:'zh-CN',th:'th-TH'};
+let rate=0.8,voices=[],queue=[];
+const pick=l=>{const t=LANG[l].toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===t)||voices.find(v=>v.lang.toLowerCase().startsWith(l))||null};
+const status=()=>{const el=document.getElementById('voice');if(!synth){el.innerHTML='<span>เบราว์เซอร์นี้ไม่รองรับเสียง ลองเปิดใน Safari หรือ Chrome</span>';return}
+ voices=synth.getVoices();const names={en:'English',zh:'中文',th:'ไทย'};
+ el.innerHTML=Object.keys(names).map(l=>`<span class="${pick(l)?'ok':''}">${names[l]} ${pick(l)?'✓':'· เสียงเริ่มต้น'}</span>`).join('')};
+status();if(synth)synth.onvoiceschanged=status;
+const textOf=b=>{const host=b.closest('.cell,.row');const p=host&&host.querySelector('.ln');return p?p.textContent.trim():''};
+const clear=()=>{document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.cell.now').forEach(x=>x.classList.remove('now'))};
+const speak=(b,done)=>{
+ const t=textOf(b);if(!synth||!t)return;
+ const u=new SpeechSynthesisUtterance(t);const l=b.dataset.l;u.lang=LANG[l];const v=pick(l);if(v)u.voice=v;u.rate=rate;
+ b.classList.add('on');const row=b.closest('.cell');if(row)row.classList.add('now');
+ u.onend=u.onerror=()=>{b.classList.remove('on');if(row)row.classList.remove('now');if(done)done()};
+ synth.speak(u);
+};
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b||!synth)return;queue=[];synth.cancel();clear();speak(b)});
+document.getElementById('playall').addEventListener('click',()=>{
+ if(!synth)return;synth.cancel();clear();queue=[...document.querySelectorAll('#script .say')];
+ const next=()=>{const b=queue.shift();if(!b)return;b.closest('.cell').scrollIntoView({block:'center',behavior:'smooth'});speak(b,()=>setTimeout(next,450))};
+ next();
+});
+const slow=document.getElementById('slow'),norm=document.getElementById('norm');
+const setRate=(r,on,off)=>{rate=r;on.setAttribute('aria-pressed','true');off.setAttribute('aria-pressed','false')};
+slow.addEventListener('click',()=>setRate(0.8,slow,norm));
+norm.addEventListener('click',()=>setRate(1,norm,slow));
+}
+</script>
+</body>
+</html>
